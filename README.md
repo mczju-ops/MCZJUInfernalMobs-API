@@ -2,7 +2,7 @@
 
 炒鸡怪（InfernalMobs）**对外 API 独立项目**：只包含对外契约（接口 / 事件 / 枚举 / 门面），**不含插件本体实现**。
 
-- 坐标（JitPack）：`com.github.mczju-ops:MCZJUInfernalMobs-API:1.5.7`
+- Maven 坐标为 `com.github.mczju-ops:MCZJUInfernalMobs-API:1.5.8`。
 - 依赖方式：`provided`（编译期引用，运行时由 InfernalMobs 插件本体通过 `ServicesManager` 提供实现）
 - 环境：Paper API `26.2.build` 或更高版本、JDK 25
 
@@ -16,6 +16,7 @@
 新增能力：
 - `InfernalMobLootRollEvent`：在死亡等级池抽取前修改抽取次数（0～100）。
 - `InfernalMobUltimateLootRollEvent`（1.5.7 新增）：在终极战利品结算前修改自然掉率（0～1）。最终掉率同时用于自然判定与本次保底积分累计。运行时需要带有该事件的炒鸡插件，`apiVersion()` 为 4。
+- `InfernalMobUltimateLootDropEvent`（1.5.8 新增）在终极战利品实际落地后同步触发，提供击杀者、怪物、规则 ID、物品 ID、件数和保底补发标记。运行时需要包含此事件的炒鸡插件。
 - `isAffixSuppressed(LivingEntity entity, String skillId)`
 - `setAffixSuppressed(LivingEntity entity, String skillId, boolean suppressed)`
 - `InfernalMobHandle#isAffixSuppressed(String)` / `setAffixSuppressed(...)`
